@@ -29,9 +29,18 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold text-white mb-6">Quick Links</h4>
             <ul className="space-y-3">
+              {/*
+                { label: 'Home', href: '/' },
+                { label: 'Services', href: '/services' },
+                { label: 'About Us', href: '/about' },
+                { label: 'Contact', href: '/contact' }
+              */}
               {['Home', 'Services', 'About Us', 'Contact'].map((item) => (
                 <li key={item}>
-                  <Link href={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="text-slate-400 hover:text-primary-foreground transition-colors text-sm">
+                  <Link
+                    href={item === 'Home' ? '/' : item === 'About Us' ? '/about' : item === 'Services' ? '/services' : item === 'Contact' ? '/contact' : `/${item.toLowerCase().replace(' ', '-')}`}
+                    className="text-slate-400 hover:text-primary-foreground transition-colors text-sm"
+                  >
                     {item}
                   </Link>
                 </li>
